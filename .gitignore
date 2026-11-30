@@ -1,6 +1,7 @@
 # dev tools + os
 .idea
 .vscode
+.devcontainer
 .directory
 .code-workspace
 .eslintcache
@@ -12,6 +13,7 @@
 # python
 *.pyc
 .mypy_cache
+app.bycco.be.tgz
 
 # javascript
 .output

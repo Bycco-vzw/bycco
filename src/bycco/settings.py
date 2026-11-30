@@ -7,8 +7,6 @@ import os
 import os.path
 from pathlib import Path
 
-from bycco import ROOT_DIR
-
 BYCCO_MODE = os.environ.get("BYCCO_MODE", "production")
 
 COLORLOG = False
@@ -23,7 +21,7 @@ EMAIL = {
 
 FILESTORE = {
     "manager": "file",
-    "path": ROOT_DIR / "share",
+    "path": Path("/opt/app.bycco.be/share"),
 }
 
 GOOGLE_CLIENT_ID = (
@@ -91,7 +89,7 @@ SECRETS = {
     },
 }
 
-SECRETS_PATH = Path(os.environ.get("SECRETS_PATH", ""))
+SECRETS_PATH = Path(os.environ.get("SECRETS_PATH", "/opt/app.bycco.be/share/secrets"))
 
 SHARED_PATH = Path(os.environ.get("SHARED_PATH", "./share"))
 
