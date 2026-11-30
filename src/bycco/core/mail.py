@@ -2,15 +2,16 @@
 # copyright Chessdevil Consulting BVBA 2015 - 2019
 
 import logging
-from markdown2 import Markdown
-from jinja2 import PackageLoader, Environment
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
+
+from jinja2 import Environment, PackageLoader
+from markdown2 import Markdown
 from reddevil.core import get_settings
 from reddevil.mail.md_mail import MailParams
-from bycco.core.mailbackend import backends
 
+from bycco.core.mailbackend import backends
 
 logger = logging.getLogger(__name__)
 settings = get_settings()

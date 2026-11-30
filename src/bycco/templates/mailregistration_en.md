@@ -1,4 +1,4 @@
-## Confirmation registration BYCC 2026
+## Confirmation registration BYCC 2027
 
 ### Participant Details
 

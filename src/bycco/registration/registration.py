@@ -2,38 +2,38 @@
 # copyright Chessdevil Consulting BVBA 2015 - 2019
 
 import logging
-from typing import cast, List
+from binascii import a2b_base64
 from datetime import datetime
+from tempfile import NamedTemporaryFile
+from typing import List, cast
+
+import openpyxl
 from fastapi import BackgroundTasks
 from fastapi.responses import Response
-from binascii import a2b_base64
 from httpx import (
-    TransportError,
-    DecodingError,
     AsyncClient,
+    DecodingError,
+    TransportError,
 )
-import openpyxl
-from tempfile import NamedTemporaryFile
+from reddevil.core import RdBadRequest, RdNotFound, get_settings
 
-from reddevil.core import get_settings, RdBadRequest, RdNotFound
 from bycco.registration import (
     DbRegistration,
+    IdReply,
+    NatStatus,
     Registration,
     RegistrationCategory,
     RegistrationIn,
     RegistrationItem,
     RegistrationNoBadge,
     RegistrationUpdate,
-    IdReply,
-    NatStatus,
 )
-
 
 logger = logging.getLogger(__name__)
 
 logger.info("loading registration code")
 
-api_lookupbel = "/api/v1/member/anon/member/{id}"
+api_lookupbel = "/api/v1/member/incoming/bycco/member/{idmember}"
 api_lookupfide = "/api/v1/member/anon/fidemember/{id}"
 api_fideis2belid = "/api/v1/member/anon/fideid2belid/{id}"
 
@@ -121,7 +121,7 @@ async def create_registration(ei: RegistrationIn) -> str:
     else:
         eidict = ei.model_dump()
         eidict.pop("idsub", None)
-        eidict["event"] = "bjk2026"
+        eidict["event"] = "bjk2027"
         eidict["representative"] = {
             "emailattendant": eidict.pop("emailattendant", ""),
             "emailparent": eidict.pop("emailparent", ""),
@@ -133,12 +133,8 @@ async def create_registration(ei: RegistrationIn) -> str:
         enrid = await add_registration(eidict)
     meu = RegistrationUpdate()
     try:
-        if ei.idfide:
-            pl = await lookup_idfide(ei.idfide)
-            meu.ratingfide = pl.ratingfide
-        else:
-            pl = await lookup_idbel(ei.idbel)
-            meu.ratingfide = 0
+        pl = await lookup_idbel(ei.idbel)
+        meu.ratingfide = pl.ratingfide
         meu.birthyear = pl.birthyear
         meu.gender = pl.gender
         meu.first_name = pl.first_name
@@ -147,7 +143,6 @@ async def create_registration(ei: RegistrationIn) -> str:
         meu.nationalitybel = pl.nationalitybel
         meu.nationalityfide = pl.nationalityfide
         meu.natstatus = pl.natstatus
-        meu.ratingbel = pl.ratingbel
     except Exception as e:
         logger.info(f"lookup idbel failed {e}")
     await update_registration(enrid, meu)
@@ -156,14 +151,17 @@ async def create_registration(ei: RegistrationIn) -> str:
 
 async def lookup_idbel(idbel: str) -> IdReply:
     """
-    lookup member by idbel in KBSB member directory
+    lookup member by idbel in KBSB Odoo member directory
     """
     settings = get_settings()
-    url = api_lookupbel.format(id=idbel)
+    url = api_lookupbel.format(idmember=idbel)
     try:
         async with AsyncClient() as client:
-            rc = await client.get(f"{settings.KBSB_HOST}{url}")
+            rc = await client.get(
+                f"{settings.KBSB_HOST}{url}", headers={"X-Api-Key": "QLq4i+whApCbCcwa"}
+            )
             plyr = rc.json()
+            logger.info(f"plyr found: {plyr}")
     except DecodingError:
         raise RdBadRequest("DecodingErrorKBSB")
     except TransportError:
@@ -171,73 +169,72 @@ async def lookup_idbel(idbel: str) -> IdReply:
     if rc.status_code != 200:
         logger.info(f"failed api call to kbsb lookup_idbel {rc}")
         raise RdNotFound(description="FailedApiKBSB")
+    birthyear = int(plyr["birthdate"][0:4])
     return IdReply(
         belfound=True,
-        birthyear=plyr["birthyear"],
+        birthyear=birthyear,
         first_name=plyr["first_name"],
         gender=plyr["gender"],
         idbel=idbel,
         idclub=str(plyr["idclub"] or 0),
         idfide=str(plyr["idfide"] or 0),
         last_name=plyr["last_name"],
-        nationalitybel=plyr["nationalitybel"],
-        nationalityfide=plyr["nationalityfide"],
+        nationalitybel=plyr["nationalitybel"].upper(),
+        nationalityfide=plyr["nationalityfide"].upper(),
         natstatus=NatStatus.unknown,
-        ratingbel=plyr["natrating"],
         ratingfide=plyr["fiderating"],
         subconfirmed=False,
         subid=None,
     )
 
-
-async def lookup_idfide(idfide: str) -> IdReply:
-    settings = get_settings()
-    # first see if we have a bel id for the
-    url = api_fideis2belid.format(id=idfide)
-    try:
-        async with AsyncClient() as client:
-            rc = await client.get(f"{settings.KBSB_HOST}{url}")
-            if rc.status_code == 200 and rc.text and rc.text != "0":
-                idbel = rc.text
-                belreply = await lookup_idbel(idbel)
-            else:
-                idbel = ""
-                belreply = None
-    except DecodingError:
-        raise RdBadRequest(description="DecodingErrorKBSB")
-    except TransportError:
-        raise RdBadRequest(description="TransportErrorKBSB")
-    url = api_lookupfide.format(id=idfide)
-    try:
-        async with AsyncClient() as client:
-            rc = await client.get(f"{settings.KBSB_HOST}{url}")
-            plyr = rc.json()
-    except DecodingError:
-        raise RdBadRequest("DecodingErrorKBSB")
-    except TransportError:
-        raise RdBadRequest("TransportErrorKBSB")
-    if rc.status_code != 200:
-        logger.info(f"failed api call to kbsb lookup_idfide {rc}")
-        raise RdNotFound(description="FailedApiKBSB")
-    reply = IdReply(
-        belfound=belreply is not None,
-        birthyear=plyr["birthyear"],
-        chesstitle=plyr.get("chesstitle", ""),
-        first_name=plyr["first_name"],
-        gender=plyr["gender"],
-        idbel=idbel,
-        idclub="",
-        idfide=idfide,
-        last_name=plyr["last_name"],
-        nationalitybel=belreply.nationalitybel if belreply else "",
-        nationalityfide=plyr["nationalityfide"],
-        natstatus=NatStatus.unknown,
-        ratingbel=belreply.ratingbel if belreply else 0,
-        ratingfide=plyr["fiderating"],
-        subconfirmed=False,
-        subid=None,
-    )
-    return reply
+    # async def lookup_idfide(idfide: str) -> IdReply:
+    # settings = get_settings()
+    # # first see if we have a bel id for the
+    # url = api_fideis2belid.format(id=idfide)
+    # try:
+    #     async with AsyncClient() as client:
+    #         rc = await client.get(f"{settings.KBSB_HOST}{url}")
+    #         if rc.status_code == 200 and rc.text and rc.text != "0":
+    #             idbel = rc.text
+    #             belreply = await lookup_idbel(idbel)
+    #         else:
+    #             idbel = ""
+    #             belreply = None
+    # except DecodingError:
+    #     raise RdBadRequest(description="DecodingErrorKBSB")
+    # except TransportError:
+    #     raise RdBadRequest(description="TransportErrorKBSB")
+    # url = api_lookupfide.format(id=idfide)
+    # try:
+    #     async with AsyncClient() as client:
+    #         rc = await client.get(f"{settings.KBSB_HOST}{url}")
+    #         plyr = rc.json()
+    # except DecodingError:
+    #     raise RdBadRequest("DecodingErrorKBSB")
+    # except TransportError:
+    #     raise RdBadRequest("TransportErrorKBSB")
+    # if rc.status_code != 200:
+    #     logger.info(f"failed api call to kbsb lookup_idfide {rc}")
+    #     raise RdNotFound(description="FailedApiKBSB")
+    # reply = IdReply(
+    #     belfound=belreply is not None,
+    #     birthyear=plyr["birthyear"],
+    #     chesstitle=plyr.get("chesstitle", ""),
+    #     first_name=plyr["first_name"],
+    #     gender=plyr["gender"],
+    #     idbel=idbel,
+    #     idclub="",
+    #     idfide=idfide,
+    #     last_name=plyr["last_name"],
+    #     nationalitybel=belreply.nationalitybel if belreply else "",
+    #     nationalityfide=plyr["nationalityfide"],
+    #     natstatus=NatStatus.unknown,
+    #     ratingbel=belreply.ratingbel if belreply else 0,
+    #     ratingfide=plyr["fiderating"],
+    #     subconfirmed=False,
+    #     subid=None,
+    # )
+    # return reply
 
 
 async def upload_photo(id: str, photo: str) -> None:
@@ -293,7 +290,7 @@ def sendemail_registration(reg: Registration) -> None:
         template="mailregistration_{locale}.md",
         locale=locale,
         attachments=[],
-        bcc=settings.EMAIL["bcc_registration"],
+        bcc=settings.EMAIL.get("bcc_registration", ""),
     )
     edict = reg.model_dump()
     edict["category"] = edict["category"].value
@@ -325,7 +322,6 @@ async def xls_registration() -> bytes:
             "mobileplayer",
             "locale",
             "nationalityfide",
-            "ratingbel",
             "ratingfide",
             "remarks",
             "registrationtime",
@@ -345,7 +341,6 @@ async def xls_registration() -> bytes:
                 d.mobileplayer,
                 d.locale,
                 d.nationalityfide,
-                d.ratingbel,
                 d.ratingfide,
                 d.remarks,
                 d.registrationtime,

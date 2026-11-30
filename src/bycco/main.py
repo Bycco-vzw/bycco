@@ -3,14 +3,14 @@
 
 import logging
 import logging.config
-
-from fastapi import FastAPI
-from fastapi.routing import APIRoute
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
+
 from dotenv import load_dotenv
-from reddevil.core import register_app, get_settings, connect_mongodb, close_mongodb
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.routing import APIRoute
+from fastapi.staticfiles import StaticFiles
+from reddevil.core import a_close_mongodb, a_connect_mongodb, get_settings, register_app
 
 # to support yaml/json mimetype
 # import mimetypes
@@ -18,9 +18,14 @@ from reddevil.core import register_app, get_settings, connect_mongodb, close_mon
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    connect_mongodb()
+    """
+    The async startup code comes here, it is only called after this file
+    is fully loaded, including the settings.
+    It is however run before any http request is processed
+    """
+    a_connect_mongodb()
     yield
-    close_mongodb()
+    await a_close_mongodb()
 
 
 from . import version  # noqa E402
@@ -67,9 +72,6 @@ from bycco.stay import api_stay  # noqa E402
 logger.info("loading api_room")
 from bycco.room import api_room  # noqa E402
 
-logger.info("loading api_page")
-from bycco.page import api_page  # noqa E402
-
 logger.info("loading api_participant")
 from bycco.participant import api_participant  # noqa E402
 
@@ -78,9 +80,6 @@ from bycco.paymentrequest import api_paymentrequest  # noqa E402
 
 logger.info("loading api_registration")
 from bycco.registration import api_registration  # noqa E402
-
-logger.info("loading api_statamic")
-from bycco.statamic import api_statamic  # noqa E402
 
 logger.info("loading api_tournament")
 from bycco.tournament import api_tournament  # noqa E402
@@ -93,8 +92,6 @@ app.include_router(api_registration.router)
 app.include_router(api_room.router)
 app.include_router(api_participant.router)
 app.include_router(api_paymentrequest.router)
-app.include_router(api_statamic.router)
-app.include_router(api_page.router)
 app.include_router(api_tournament.router)
 logger.info("Api's loaded")
 

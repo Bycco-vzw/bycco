@@ -1,11 +1,13 @@
 # Copyright 2022-2024 Chessdevil Consulting
 # Copyright 2015-2024 Ruben Decrop
 
-import os
-import os.path
 import logging
 import logging.config
+import os
+import os.path
 from pathlib import Path
+
+from bycco import ROOT_DIR
 
 BYCCO_MODE = os.environ.get("BYCCO_MODE", "production")
 
@@ -14,15 +16,14 @@ COLORLOG = False
 EMAIL = {
     "backend": os.environ.get("EMAIL_BACKEND", "GMAIL"),
     "sender": "ruben.decrop@bycco.be",
-    "bcc_reservation": "ruben.decrop@gmail.com,floreal@bycco.be",
-    "bcc_registration": "ruben.decrop@gmail.com,luc.cornet@bycco.be",
-    # "gmail_file": os.environ.get("GMAIL_FILE", "chessdevil-gmail.json"),
+    "bcc_reservation": "reservation@bycco.be",
+    "bcc_registration": "registration@bycco.be",
     "account": "ruben.decrop@bycco.be",
 }
 
 FILESTORE = {
-    "manager": "google",
-    "bucket": os.environ.get("FILESTORE_BUCKET", "byccowebsiteprod.appspot.com"),
+    "manager": "file",
+    "path": ROOT_DIR / "share",
 }
 
 GOOGLE_CLIENT_ID = (
@@ -81,20 +82,12 @@ LOG_CONFIG = {
 
 SECRETS = {
     "mongodb": {
-        "name": "bycco-mongodb",
-        "manager": "googlejson",
+        "name": "bycco-mongodb-prod",
+        "manager": "filejson",
     },
     "gmail": {
-        "name": "bycco-gmail",
-        "manager": "googlejson",
-    },
-    "statamic": {
-        "name": "statamic-server",
-        "manager": "googlejson",
-    },
-    "known-hosts": {
-        "name": "known-hosts",
-        "manager": "googlejson",
+        "name": "bycco-gmail-prod",
+        "manager": "filejson",
     },
 }
 

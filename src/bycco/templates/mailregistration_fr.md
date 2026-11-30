@@ -1,4 +1,4 @@
-## Confirmation d'inscription CBJ 2026
+## Confirmation d'inscription CBJ 2027
 
 ### Détails du participant
 
@@ -11,7 +11,6 @@
 - Sexe : {{ gender }}
 - Catégorie : {{ category }}
 - Remarques: {{ (remarks if remarks else "Pas de remarques") | replace("\n", "<br>")}}
-
 
 Cordialement.
 

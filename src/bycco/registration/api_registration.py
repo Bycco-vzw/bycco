@@ -21,7 +21,7 @@ from bycco.registration import (
     get_registrations,
     get_photo,
     lookup_idbel,
-    lookup_idfide,
+    # lookup_idfide,
     update_registration,
     upload_photo,
     xls_registration,
@@ -105,15 +105,15 @@ async def api_lookup_idbel(id: str):
         raise HTTPException(status_code=500, detail="Internal Server Error")
 
 
-@router.get("/idfide/{id}", response_model=IdReply)
-async def api_lookup_idfide(id: str):
-    try:
-        return await lookup_idfide(id)
-    except RdException as e:
-        raise HTTPException(status_code=e.status_code, detail=e.description)
-    except Exception:
-        logger.exception("failed api call lookup_idfide")
-        raise HTTPException(status_code=500, detail="Internal Server Error")
+# @router.get("/idfide/{id}", response_model=IdReply)
+# async def api_lookup_idfide(id: str):
+#     try:
+#         return await lookup_idfide(id)
+#     except RdException as e:
+#         raise HTTPException(status_code=e.status_code, detail=e.description)
+#     except Exception:
+#         logger.exception("failed api call lookup_idfide")
+#         raise HTTPException(status_code=500, detail="Internal Server Error")
 
 
 @router.post("/photo/{id}")
