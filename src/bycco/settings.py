@@ -16,8 +16,8 @@ COLORLOG = False
 EMAIL = {
     "backend": os.environ.get("EMAIL_BACKEND", "GMAIL"),
     "sender": "ruben.decrop@bycco.be",
-    "bcc_reservation": "ruben.decrop@gmail.com,floreal@bycco.be",
-    "bcc_registration": "ruben.decrop@gmail.com,luc.cornet@bycco.be",
+    "bcc_reservation": "reservation@bycco.be",
+    "bcc_registration": "registration@bycco.be",
     "account": "ruben.decrop@bycco.be",
 }
 
@@ -82,20 +82,12 @@ LOG_CONFIG = {
 
 SECRETS = {
     "mongodb": {
-        "name": "bycco-mongodb",
-        "manager": "googlejson",
+        "name": "bycco-mongodb-prod",
+        "manager": "filejson",
     },
     "gmail": {
-        "name": "bycco-gmail",
-        "manager": "googlejson",
-    },
-    "statamic": {
-        "name": "statamic-server",
-        "manager": "googlejson",
-    },
-    "known-hosts": {
-        "name": "known-hosts",
-        "manager": "googlejson",
+        "name": "bycco-gmail-prod",
+        "manager": "filejson",
     },
 }
 
