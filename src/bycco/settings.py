@@ -18,13 +18,12 @@ EMAIL = {
     "sender": "ruben.decrop@bycco.be",
     "bcc_reservation": "ruben.decrop@gmail.com,floreal@bycco.be",
     "bcc_registration": "ruben.decrop@gmail.com,luc.cornet@bycco.be",
-    # "gmail_file": os.environ.get("GMAIL_FILE", "chessdevil-gmail.json"),
     "account": "ruben.decrop@bycco.be",
 }
 
 FILESTORE = {
     "manager": "file",
-    "path": ROOT_DIR / "share" / "data",
+    "path": ROOT_DIR / "share",
 }
 
 GOOGLE_CLIENT_ID = (

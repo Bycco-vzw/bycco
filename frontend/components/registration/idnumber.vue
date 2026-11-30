@@ -113,8 +113,8 @@ function updateRegistration() {
     idclub: idclub.value,
     idfide: idfide.value,
     last_name: last_name.value,
-    nationalitybel: nationalitybel.value,
-    nationalityfide: nationalityfide.value,
+    nationalitybel: nationalitybel.value.toUpperCase(),
+    nationalityfide: nationalityfide.value.toUpperCase(),
     ratingbel: ratingbel.value,
     ratingfide: ratingfide.value,
   })
