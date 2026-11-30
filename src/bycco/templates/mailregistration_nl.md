@@ -1,4 +1,4 @@
-## Bevestiging inschrijving BJK 2026
+## Bevestiging inschrijving BJK 2027
 
 ### Details deelnemer
 
@@ -11,7 +11,6 @@
 - Geslacht: {{ gender }}
 - Categorie: {{ category }}
 - Opmerkingen: {{ (remarks if remarks else "Geen opmerkingen")  | replace("\n", "<br>")}}
-
 
 met vriendelijke groeten.
 

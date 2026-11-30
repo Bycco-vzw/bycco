@@ -1,12 +1,18 @@
 COLORLOG = True
 
+# EMAIL = {
+#     "backend": "SMTP",
+#     "host": "server.chessdevil.be",
+#     "port": "1025",
+#     "sender": "noreply@bycco.be",
+#     "bcc_reservation": "ruben.decrop@gmail.com,floreal@bycco.be",
+#     "bcc_registration": "ruben.decrop@gmail.com,luc.cornet@bycco.be",
+# }
+
 EMAIL = {
-    "backend": "SMTP",
-    "host": "maildev.decrop.net",
-    "port": "1025",
-    "sender": "noreply@bycco.be",
-    "bcc_reservation": "ruben.decrop@gmail.com,floreal@bycco.be",
-    "bcc_registration": "ruben.decrop@gmail.com,luc.cornet@bycco.be",
+    "backend": "GMAIL",
+    "sender": "ruben.decrop@@bycco.be",
+    "account": "ruben.decrop@bycco.be",
 }
 
 SECRETS = {
@@ -16,14 +22,6 @@ SECRETS = {
     },
     "gmail": {
         "name": "bycco-gmail-prod",
-        "manager": "filejson",
-    },
-    "statamic": {
-        "name": "statamic-server",
-        "manager": "filejson",
-    },
-    "known-hosts": {
-        "name": "known-hosts",
         "manager": "filejson",
     },
 }

@@ -1,4 +1,4 @@
-## Bestätigung Registrierung BJLM 2026
+## Bestätigung Registrierung BJLM 2027
 
 ### Teilnehmerdetails
 

@@ -18,9 +18,6 @@ class RegistrationCategory(str, Enum):
     ARB = "ARB"
     ORG = "ORG"
     OTHER = "OTH"
-    # VK2024 = "VK"
-    # SEN2024 = "SEN"
-    # EXP2024 = "EXP"
 
 
 class Gender(str, Enum):
@@ -75,7 +72,6 @@ class RegistrationDB(BaseModel):
     natstatus: str
     present: datetime | None
     rating: int
-    ratingbel: int
     ratingfide: int
     registrationtime: datetime | None = None
     representative: RegistrationRepresentative | None
@@ -108,20 +104,6 @@ class RegistrationIn(BaseModel):
     remarks: str | None = None
 
 
-class RegistrationVkIn(BaseModel):
-    """
-    the model to create a registration
-    """
-
-    category: str
-    emailplayer: str
-    idbel: str | None = None
-    idfide: str | None = None
-    idsub: str | None = None
-    locale: str
-    mobileplayer: str
-
-
 class RegistrationItem(BaseModel):
     """
     validator for public view of a registration
@@ -142,7 +124,6 @@ class RegistrationItem(BaseModel):
     idfide: str | None = None
     last_name: str | None = None
     nationalityfide: str | None = None
-    ratingbel: int | None = 0
     ratingfide: int | None = 0
     registrationtime: datetime | None = None
 
@@ -185,7 +166,6 @@ class RegistrationUpdate(BaseModel):
     payment_id: str | None = None
     present: datetime | None = None
     rating: int | None = None
-    ratingbel: int | None = None
     ratingfide: int | None = None
     registrationtime: datetime | None = None
     representative: RegistrationRepresentative | None = None
@@ -225,7 +205,6 @@ class RegistrationNoBadge(BaseModel):
     payment_id: str | None = None
     present: datetime | None = None
     rating: int | None = None
-    ratingbel: int | None = None
     ratingfide: int | None = None
     registrationtime: datetime | None = None
     representative: RegistrationRepresentative | None = None
@@ -266,7 +245,6 @@ class Registration(BaseModel):
     payment_id: str | None = None
     present: datetime | None = None
     rating: int | None = None
-    ratingbel: int | None = None
     ratingfide: int | None = None
     registrationtime: datetime | None = None
     representative: RegistrationRepresentative | None = None
@@ -287,7 +265,6 @@ class IdReply(BaseModel):
     nationalitybel: str = "BEL"
     nationalityfide: str = ""
     natstatus: NatStatus = NatStatus.unknown
-    ratingbel: int | None = 0
     ratingfide: int | None = 0
     subconfirmed: bool = False
     subid: str | None = None

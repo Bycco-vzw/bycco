@@ -12,7 +12,6 @@ const refphoto = ref(null)
 const refnat = ref(null)
 const refconfirmation = ref(null)
 
-
 // data model
 const registration = ref({})
 const common = ref(null)
@@ -65,32 +64,38 @@ function updateRegistration(l) {
   Object.assign(registration.value, l)
 }
 
+async function readCommon() {
+  try {
+    const reply = await $backend("stay", "get_common", {})
+    common.value = reply.data
+  } catch (error) {
+    console.error("failed to fetch common", error)
+    return null
+  }
+}
+
 function restart() {
   registration.value = {}
   step.value = 1
 }
 
-
 onMounted(async () => {
   await readCommon()
   calcStatus()
 })
-
 </script>
 
 <template>
   <v-container fluid>
-    <h1 class="my-2">
-      {{ t("reg.tool") }} {{ t("BYC 2026") }}
-    </h1>
-    <div class="my-3" v-if="status == 'closed'" >      
+    <h1 class="my-2">{{ t("reg.tool") }} {{ t("BYC 2027") }}</h1>
+    <div class="my-3" v-if="status == 'closed'">
       <div>{{ t("reg.reg_closed") }}</div>
       <div>{{ t("reg.reg_contact") }}</div>
     </div>
     <div class="my-2" v-if="status == 'notyetopen'">
       {{ t("reg.reg_notstarted") }}
-    </div>    
-    <div  class="my-2" v-if="status == 'open'">
+    </div>
+    <div class="my-2" v-if="status == 'open'">
       <v-card class="my-2">
         <v-card-title class="text-h5 py-2 mb-2 bottomline">
           <v-chip>1</v-chip>
