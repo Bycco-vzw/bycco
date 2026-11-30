@@ -42,15 +42,11 @@ definePageMeta({
       <p>Waiting for authorization</p>
     </div>
     <ul v-if="authenticated">
-      <li>Managing the <NuxtLink to="/mgmt/pages">Pages</NuxtLink></li>
-      <li>Managing the <NuxtLink to="/mgmt/reservations">Stay Reservations</NuxtLink></li>
       <li>
         Managing the <NuxtLink to="/mgmt/paymentrequests">Payment Requests</NuxtLink>
       </li>
       <li>Managing the <NuxtLink to="/mgmt/registrations">Registrations</NuxtLink></li>
       <li>Managing the <NuxtLink to="/mgmt/participants">Participants</NuxtLink></li>
-      <li>Downloading <NuxtLink to="/mgmt/downloads">Database tables</NuxtLink></li>
-      <li>Uploading the <NuxtLink to="/mgmt/upload_json">SWAR JSON Files</NuxtLink></li>
       <li>
         Editing the <NuxtLink to="/mgmt/unofficial_results">Unofficial Results</NuxtLink>
       </li>

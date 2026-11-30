@@ -1,11 +1,13 @@
 # Copyright 2022-2024 Chessdevil Consulting
 # Copyright 2015-2024 Ruben Decrop
 
-import os
-import os.path
 import logging
 import logging.config
+import os
+import os.path
 from pathlib import Path
+
+from bycco import ROOT_DIR
 
 BYCCO_MODE = os.environ.get("BYCCO_MODE", "production")
 
@@ -21,8 +23,8 @@ EMAIL = {
 }
 
 FILESTORE = {
-    "manager": "google",
-    "bucket": os.environ.get("FILESTORE_BUCKET", "byccowebsiteprod.appspot.com"),
+    "manager": "file",
+    "path": ROOT_DIR / "share" / "data",
 }
 
 GOOGLE_CLIENT_ID = (

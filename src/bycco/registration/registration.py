@@ -2,38 +2,38 @@
 # copyright Chessdevil Consulting BVBA 2015 - 2019
 
 import logging
-from typing import cast, List
+from binascii import a2b_base64
 from datetime import datetime
+from tempfile import NamedTemporaryFile
+from typing import List, cast
+
+import openpyxl
 from fastapi import BackgroundTasks
 from fastapi.responses import Response
-from binascii import a2b_base64
 from httpx import (
-    TransportError,
-    DecodingError,
     AsyncClient,
+    DecodingError,
+    TransportError,
 )
-import openpyxl
-from tempfile import NamedTemporaryFile
+from reddevil.core import RdBadRequest, RdNotFound, get_settings
 
-from reddevil.core import get_settings, RdBadRequest, RdNotFound
 from bycco.registration import (
     DbRegistration,
+    IdReply,
+    NatStatus,
     Registration,
     RegistrationCategory,
     RegistrationIn,
     RegistrationItem,
     RegistrationNoBadge,
     RegistrationUpdate,
-    IdReply,
-    NatStatus,
 )
-
 
 logger = logging.getLogger(__name__)
 
 logger.info("loading registration code")
 
-api_lookupbel = "/api/v1/member/anon/member/{id}"
+api_lookupbel = "/api/v1/member/incoming/bycco/member/{idmember}"
 api_lookupfide = "/api/v1/member/anon/fidemember/{id}"
 api_fideis2belid = "/api/v1/member/anon/fideid2belid/{id}"
 
@@ -156,14 +156,17 @@ async def create_registration(ei: RegistrationIn) -> str:
 
 async def lookup_idbel(idbel: str) -> IdReply:
     """
-    lookup member by idbel in KBSB member directory
+    lookup member by idbel in KBSB Odoo member directory
     """
     settings = get_settings()
-    url = api_lookupbel.format(id=idbel)
+    url = api_lookupbel.format(idmember=idbel)
     try:
         async with AsyncClient() as client:
-            rc = await client.get(f"{settings.KBSB_HOST}{url}")
+            rc = await client.get(
+                f"{settings.KBSB_HOST}{url}", headers={"X-Api-Key": "QLq4i+whApCbCcwa"}
+            )
             plyr = rc.json()
+            logger.info(f"plyr found: {plyr}")
     except DecodingError:
         raise RdBadRequest("DecodingErrorKBSB")
     except TransportError:
@@ -171,9 +174,10 @@ async def lookup_idbel(idbel: str) -> IdReply:
     if rc.status_code != 200:
         logger.info(f"failed api call to kbsb lookup_idbel {rc}")
         raise RdNotFound(description="FailedApiKBSB")
+    birthyear = int(plyr["birthdate"][0:4])
     return IdReply(
         belfound=True,
-        birthyear=plyr["birthyear"],
+        birthyear=birthyear,
         first_name=plyr["first_name"],
         gender=plyr["gender"],
         idbel=idbel,
@@ -183,7 +187,6 @@ async def lookup_idbel(idbel: str) -> IdReply:
         nationalitybel=plyr["nationalitybel"],
         nationalityfide=plyr["nationalityfide"],
         natstatus=NatStatus.unknown,
-        ratingbel=plyr["natrating"],
         ratingfide=plyr["fiderating"],
         subconfirmed=False,
         subid=None,
