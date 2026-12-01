@@ -53,25 +53,43 @@ LOG_CONFIG = {
             "formatter": "simple",
             "stream": "ext://sys.stderr",
         },
+        "application": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "level": "INFO",
+            "formatter": "simple",
+            "filename": "/opt/app.bycco.be/logs/app.log",
+            "maxBytes": 5 * 1024 * 1024,  # 5 MB
+            "backupCount": 3,
+            "encoding": "utf-8",
+        },
+        "uvicorn": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "level": "INFO",
+            "formatter": "simple",
+            "filename": "/opt/app.bycco.be/logs/uvicorn.log",
+            "maxBytes": 5 * 1024 * 1024,  # 5 MB
+            "backupCount": 3,
+            "encoding": "utf-8",
+        },
     },
     "loggers": {
         "bycco": {
-            "handlers": ["console"],
+            "handlers": ["application"],
             "level": "INFO",
             "propagate": False,
         },
         "reddevil": {
-            "handlers": ["console"],
+            "handlers": ["application"],
             "level": "INFO",
             "propagate": False,
         },
         "fastapi": {
-            "handlers": ["console"],
+            "handlers": ["application"],
             "level": "INFO",
             "propagate": False,
         },
         "uvicorn": {
-            "handlers": ["console"],
+            "handlers": ["uvicorn"],
             "level": "INFO",
             "propagate": False,
         },
