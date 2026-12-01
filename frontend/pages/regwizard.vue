@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
+import { useRouter } from "vue-router"
 
 // communication with stepped children
 const { $backend } = useNuxtApp()
@@ -13,10 +14,11 @@ const refnat = ref(null)
 const refconfirmation = ref(null)
 
 // data model
+const route = useRoute()
 const registration = ref({})
 const common = ref(null)
 const status = ref("closed")
-const { t } = useI18n()
+const { locale, t } = useI18n()
 
 function calcStatus() {
   let now = new Date()
@@ -64,23 +66,20 @@ function updateRegistration(l) {
   Object.assign(registration.value, l)
 }
 
-async function readCommon() {
-  try {
-    const reply = await $backend("stay", "get_common", {})
-    common.value = reply.data
-  } catch (error) {
-    console.error("failed to fetch common", error)
-    return null
-  }
-}
-
 function restart() {
   registration.value = {}
   step.value = 1
 }
 
 onMounted(async () => {
-  await readCommon()
+  let l = route.query.locale
+  locale.value = l ? l : "nl"
+  try {
+    const reply = await $backend("stay", "get_common", {})
+    common.value = reply.data
+  } catch (error) {
+    console.error("failed to fetch common", error)
+  }
   calcStatus()
 })
 </script>

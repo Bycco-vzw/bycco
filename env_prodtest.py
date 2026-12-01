@@ -1,3 +1,5 @@
+from bycco.settings import LOG_CONFIG
+
 COLORLOG = True
 
 # EMAIL = {
@@ -27,3 +29,9 @@ SECRETS = {
 }
 
 TEMPLATES_PATH = "./backend/bycco/templates"
+
+# change logging to console
+LOG_CONFIG["loggers"]["bycco"]["handlers"] = ["console"]
+LOG_CONFIG["loggers"]["reddevil"]["handlers"] = ["console"]
+LOG_CONFIG["loggers"]["fastapi"]["handlers"] = ["console"]
+LOG_CONFIG["loggers"]["uvicorn"]["handlers"] = ["console"]

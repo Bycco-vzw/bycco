@@ -284,7 +284,7 @@ def sendemail_registration(reg: Registration) -> None:
     if locale not in ["nl", "fr", "de"]:
         locale = "en"
     mp = MailParams(
-        subject="BJK 2026 / CBJ 2026 / BJLM 2026 / BYCC 2026",
+        subject="BJK 2027 / CBJ 2027 / BJLM 2027 / BYCC 2027",
         sender=settings.EMAIL["sender"],
         receiver=",".join(all_email),
         template="mailregistration_{locale}.md",

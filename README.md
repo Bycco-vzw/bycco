@@ -50,11 +50,12 @@ We connect to the server.chessdevil.be server using ssh
 
 The app is run from the /opt/app.bycco.be directory
 
-It contains 3 subdirectories:
+It contains 4 subdirectories:
 
 - frontend: where the `yarn generate` writes its code
 - backend: where the python files are stored (subdir are src, .venv, libs)
 - config: the deployment config files are stored (subdirs are secrets, data, trn)
+- logs: containing the rotating logs
 
 There is also a ~/workspace/bycco directory which is a clone of master branch and from which a poe script 
 is deployed to fill the backend and the frontend of /opt/app.bycco.be path
