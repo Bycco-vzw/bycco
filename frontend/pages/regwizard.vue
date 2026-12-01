@@ -16,7 +16,7 @@ const refconfirmation = ref(null)
 const registration = ref({})
 const common = ref(null)
 const status = ref("closed")
-const { t } = useI18n()
+const { locale, t } = useI18n()
 
 function calcStatus() {
   let now = new Date()
@@ -70,6 +70,8 @@ function restart() {
 }
 
 onMounted(async () => {
+  let l = route.query.locale
+  locale.value = l ? l : "nl"
   try {
     const reply = await $backend("stay", "get_common", {})
     common.value = reply.data
