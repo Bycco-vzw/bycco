@@ -1,5 +1,5 @@
-# Copyright 2022-2024 Chessdevil Consulting
-# Copyright 2015-2024 Ruben Decrop
+# Copyright 2022-2026 Chessdevil Consulting
+# Copyright 2015-2026 Ruben Decrop
 
 import logging
 import logging.config
@@ -21,7 +21,7 @@ EMAIL = {
 
 FILESTORE = {
     "manager": "file",
-    "path": Path("/opt/app.bycco.be/share"),
+    "path": Path("/opt/app.bycco.be/config"),
 }
 
 GOOGLE_CLIENT_ID = (
@@ -89,9 +89,7 @@ SECRETS = {
     },
 }
 
-SECRETS_PATH = Path(os.environ.get("SECRETS_PATH", "/opt/app.bycco.be/share/secrets"))
-
-SHARED_PATH = Path(os.environ.get("SHARED_PATH", "./share"))
+SECRETS_PATH = Path(os.environ.get("SECRETS_PATH", "/opt/app.bycco.be/config/secrets"))
 
 TEMPLATES_MODULE = "bycco"
 
