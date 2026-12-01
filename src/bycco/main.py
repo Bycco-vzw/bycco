@@ -44,6 +44,7 @@ settings = get_settings()
 logger = logging.getLogger(__name__)
 logger.info(f"Starting website bycco {version} ...")
 logger.info(f"Email backend {settings.EMAIL['backend']} ")
+logger.info(f"Secrets path {settings.SECRETS_PATH}")
 
 # add CORS middleware for dev only
 app.add_middleware(

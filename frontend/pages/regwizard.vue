@@ -64,23 +64,18 @@ function updateRegistration(l) {
   Object.assign(registration.value, l)
 }
 
-async function readCommon() {
-  try {
-    const reply = await $backend("stay", "get_common", {})
-    common.value = reply.data
-  } catch (error) {
-    console.error("failed to fetch common", error)
-    return null
-  }
-}
-
 function restart() {
   registration.value = {}
   step.value = 1
 }
 
 onMounted(async () => {
-  await readCommon()
+  try {
+    const reply = await $backend("stay", "get_common", {})
+    common.value = reply.data
+  } catch (error) {
+    console.error("failed to fetch common", error)
+  }
   calcStatus()
 })
 </script>
