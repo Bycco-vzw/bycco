@@ -110,6 +110,6 @@ class StayList(BaseModel):
 
 
 class DbStay(DbBase):
-    COLLECTION = "stay2026"
+    COLLECTION = "stay2027"
     VERSION = 1
     IDGENERATOR = "uuid"

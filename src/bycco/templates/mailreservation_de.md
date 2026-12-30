@@ -1,8 +1,8 @@
-## Reservierungsbestätigung für den Aufenthalt BJLM 2026
+## Reservierungsbestätigung für den Aufenthalt BJLM 2027
 
 Diese E-Mail wurde automatisch gesendet.
 
-Wir bestätigen Ihre Bewerbung für einen Aufenthalt während der BJLM 2026.
+Wir bestätigen Ihre Bewerbung für einen Aufenthalt während der BJLM 2027.
 
 Bei Fehlern in den unten aufgeführten Angaben kontaktieren Sie uns bitte unter <floral@bycco.be> unter Angabe Ihrer Handynummer.
 

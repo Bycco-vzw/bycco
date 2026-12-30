@@ -80,7 +80,6 @@ async def create_participant(idbel: str, category: ParticipantCategory) -> None:
             "locale": "nl",
             "last_name": pl.last_name,
             "nationalityfide": pl.nationalityfide,
-            "ratingbel": pl.ratingbel,
             "ratingfide": pl.ratingfide,
             "remarks": "late registration",
         }
@@ -115,7 +114,6 @@ async def import_registration(idreg) -> str:
             "nationalityfide": reg.nationalityfide,
             "natstatus": reg.natstatus,
             "present": None,
-            "ratingbel": reg.ratingbel or 0,
             "ratingfide": reg.ratingfide or 0,
             "remarks": "",
         }
@@ -257,7 +255,6 @@ async def generate_namecards(cat: str, ids: str = ""):
         # ct = p.chesstitle + " " if p.chesstitle else ""
         card = {
             "fullname": "{0}{1} {2}".format(ct, p.last_name, p.first_name),
-            "natrating": p.ratingbel or 0,
             "fiderating": p.ratingfide or 0,
             "category": p.category.value,
             "nationalityfide": p.nationalityfide,
@@ -480,7 +477,6 @@ async def xls_participant() -> bytes:
             "emails",
             "locale",
             "nationalityfide",
-            "ratingbel",
             "ratingfide",
             "remarks",
             "natstatus",
@@ -500,7 +496,6 @@ async def xls_participant() -> bytes:
                 ",".join(d.emails),
                 d.locale,
                 d.nationalityfide,
-                d.ratingbel,
                 d.ratingfide,
                 d.remarks,
                 d.natstatus.value,

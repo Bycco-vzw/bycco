@@ -11,7 +11,7 @@ const tournament_mode = true
 
 // function livegames() {
 //   window.open(
-//     "https://www.chess.com/events/bjk-cjb-bklm-2026",
+//     "https://www.chess.com/events/bjk-cjb-bklm-2027",
 //     "_live"
 //   )
 // }
@@ -43,7 +43,7 @@ const tournament_mode = true
 
       <v-list-group no-action v-if="!tournament_mode">
         <template #activator="{ props }">
-          <v-list-item v-bind="props" :title="t('BYC 2026')" />
+          <v-list-item v-bind="props" :title="t('BYC 2027')" />
         </template>
         <v-list-item to="schedule" :title="t('Game schedule')" />
         <v-list-item to="/regwizard" :title="t('reg.tool')" />
@@ -52,7 +52,7 @@ const tournament_mode = true
       </v-list-group>
       <v-list-group no-action v-if="tournament_mode">
         <template #activator="{ props }">
-          <v-list-item v-bind="props" :title="t('BYC 2026')" />
+          <v-list-item v-bind="props" :title="t('BYC 2027')" />
         </template>
         <v-list-item to="/trn_u8" title="U8" />
         <v-list-item to="/trn_u10" title="U10" />

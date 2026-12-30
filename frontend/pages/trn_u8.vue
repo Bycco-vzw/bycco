@@ -121,7 +121,7 @@ definePageMeta({
 
 <template>
   <v-container class="ma-0 pa-0">
-    <h1>{{ t("BYC 2026") }} {{ tournament.category }}</h1>
+    <h1>{{ t("BYC 2027") }} {{ tournament.category }}</h1>
     <v-tabs v-model="tab" show>
       <v-tab>{{ t("Standings") }}</v-tab>
       <v-tab>{{ t("Pairings") }}</v-tab>

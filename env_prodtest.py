@@ -28,10 +28,14 @@ SECRETS = {
     },
 }
 
-TEMPLATES_PATH = "./backend/bycco/templates"
+SECRETS_PATH = "./share/secrets"
+
+TEMPLATES_PATH = "./src/bycco/templates"
 
 # change logging to console
 LOG_CONFIG["loggers"]["bycco"]["handlers"] = ["console"]
 LOG_CONFIG["loggers"]["reddevil"]["handlers"] = ["console"]
 LOG_CONFIG["loggers"]["fastapi"]["handlers"] = ["console"]
 LOG_CONFIG["loggers"]["uvicorn"]["handlers"] = ["console"]
+LOG_CONFIG["handlers"]["application"]["filename"] = "./logs/app.log"
+LOG_CONFIG["handlers"]["uvicorn"]["filename"] = "./logs/app.log"

@@ -32,10 +32,10 @@ m18y: date
 i18n: date
 
 i18n_registration = {
-    "nl": "Inschrijving BJK 2026",
-    "en": "Registration BYCC 2026",
-    "fr": "Enregistrement CBJ 2026",
-    "de": "Anmeldung BJLM 2026",
+    "nl": "Inschrijving BJK 2027",
+    "en": "Registration BYCC 2027",
+    "fr": "Enregistrement CBJ 2027",
+    "de": "Anmeldung BJLM 2027",
 }
 i18n_administrative_cost = {
     "nl": "Extra adminstratiekosten",
@@ -261,7 +261,7 @@ async def create_pr_stay(rsvid: str) -> str:
     }
     pr["details"], pr["totalprice"] = await calc_pricedetails_stay(rsv)
     pr["number"] = await DbCounter.next("paymentrequest")
-    pr["paymessage"] = getPaymessage(20260000 + pr["number"])
+    pr["paymessage"] = getPaymessage(20270000 + pr["number"])
     pr["guests"] = ", ".join([f"{g.first_name} {g.last_name}" for g in rsv.guestlist])
     id = await create_payment_request(pr)
     await update_stay(rsvid, Stay(payment_id=id))
@@ -301,7 +301,7 @@ async def email_pr_stay(prqid) -> None:
     assert prq.email and prq.locale
     logger.info(f"remarks {prq.remarks}, reductionremark: {prq.reductionremark}  ")
     mp = MailParams(
-        subject="Floreal 2026",
+        subject="Floreal 2027",
         sender=settings.EMAIL["sender"],
         receiver=prq.email,
         template="pr_stay_mail_{locale}.md",
@@ -348,11 +348,11 @@ async def create_pr_participants() -> None:
             "link_id": par.id,
             "locale": par.locale,
             "paystatus": False,
-            "reason": "bjk2026",
+            "reason": "bjk2027",
         }
         pr["details"], pr["totalprice"] = await calc_pricedetails_par(par)
         pr["number"] = await DbCounter.next("paymentrequest")
-        pr["paymessage"] = getPaymessage(20260000 + pr["number"])
+        pr["paymessage"] = getPaymessage(20270000 + pr["number"])
         id = await create_payment_request(pr)
         await update_participant(par.id, ParticipantUpdate(payment_id=id))
 
@@ -371,11 +371,11 @@ async def create_pr_participant(parid: str) -> str:
         "link_id": parid,
         "locale": par.locale,
         "paystatus": False,
-        "reason": "bjk2026",
+        "reason": "bjk2027",
     }
     pr["details"], pr["totalprice"] = await calc_pricedetails_par(par)
     pr["number"] = await DbCounter.next("paymentrequest")
-    pr["paymessage"] = getPaymessage(20260000 + pr["number"])
+    pr["paymessage"] = getPaymessage(20270000 + pr["number"])
     id = await create_payment_request(pr)
     await update_participant(parid, ParticipantUpdate(payment_id=id))
     return id
@@ -450,7 +450,7 @@ async def email_pr_participant(prqid) -> None:
     if prq.locale not in ["en", "nl", "fr", "de"]:
         prq.locale = "en"
     mp = MailParams(
-        subject="BJK / CBJ / BJLM / BYCC 2026",
+        subject="BJK / CBJ / BJLM / BYCC 2027",
         sender=settings.EMAIL["sender"],
         receiver=prq.email,
         template="pr_part_mail_{locale}.md",
@@ -468,7 +468,7 @@ async def email_pr_participant(prqid) -> None:
 
 emailfunctions = {
     "stay": email_pr_stay,
-    "bjk2026": email_pr_participant,
+    "bjk2027": email_pr_participant,
 }
 
 

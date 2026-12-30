@@ -180,7 +180,6 @@ async function saveParticipant() {
         last_name: par.value.last_name,
         meals: par.value.meals,
         orgid: par.value.orgid,
-        ratingbel: par.value.ratingbel,
         ratingfide: par.value.ratingfide,
       },
       token: mgmttoken.value,
@@ -275,7 +274,6 @@ onMounted(async () => {
             <v-text-field v-model="par.meals" label="Meals (HB, BO)" />
           </v-col>
           <v-col cols="12" sm="6">
-            <v-text-field v-model="par.ratingbel" label="ELO BEL" />
             <v-text-field v-model="par.ratingfide" label="ELO FIDE" />
             <v-text-field v-model="par.category" label="Category" />
             <v-text-field v-model="par.orgid" label="Org id" />

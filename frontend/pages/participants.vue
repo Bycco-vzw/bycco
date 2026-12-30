@@ -24,7 +24,6 @@ const headers = [
   { title: "N", value: "index" },
   { title: "Last Name", value: "last_name", sortable: true },
   { title: "First Name", value: "first_name", sortable: true },
-  { title: "Elo BEL", value: "ratingbel", sortable: true },
   { title: "Elo FIDE", value: "ratingfide", sortable: true },
   { title: "Club", value: "idclub", sortable: true },
   { title: "Category", value: "category", sortable: true },
@@ -68,7 +67,7 @@ onMounted(async () => {
   <v-container>
     <SnackbarMessage ref="refsnackbar" />
     <ProgressLoading ref="refloading" />
-    <h1>{{ t("Participants") }} {{ t("BYC 2026") }}</h1>
+    <h1>{{ t("Participants") }} {{ t("BYC 2027") }}</h1>
     <v-data-table
       :headers="headers"
       :items="participants"

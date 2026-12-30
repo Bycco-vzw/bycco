@@ -5,7 +5,7 @@ const current = ref(0)
 const interval = 6
 const items = [
   { src: "/img/frame_archery.png", name: "archery" },
-  { src: "/img/frame_blankenberge.png", name: "blankenberge" },
+  { src: "/img/frame_Turnhout.png", name: "Turnhout" },
   { src: "/img/frame_cartamundi.png", name: "cartamundi" },
   { src: "/img/frame_chesscom.png", name: "chesscom" },
   { src: "/img/frame_chessconsult.png", name: "chessconsult" },

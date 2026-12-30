@@ -163,7 +163,6 @@ async function saveRegistration() {
         confirmed: reg.value.confirmed == "true",
         remarks: reg.value.remarks,
         enabled: reg.value.enabled,
-        ratingbel: reg.value.ratingbel,
         ratingfide: reg.value.ratingfide,
         emailplayer: reg.value.emailplayer,
         mobileplayer: reg.value.mobileplayer,
@@ -239,7 +238,6 @@ onMounted(async () => {
           </v-col>
           <v-col cols="12" sm="6">
             <v-switch v-model="reg.enabled" label="Enabled" color="deep-purple" />
-            <v-text-field v-model="reg.ratingbel" label="Rating BEL" />
             <v-text-field v-model="reg.ratingfide" label="Rating FIDE" />
             <v-text-field v-model="reg.emailplayer" label="E-mail player" />
             <v-text-field v-model="reg.mobileplayer" label="Mobile player" />
