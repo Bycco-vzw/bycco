@@ -1,8 +1,8 @@
-## Confirmation de réservation pour le séjour CBJ 2026   
+## Confirmation de réservation pour le séjour CBJ 2027   
 
 Cet e-mail a été envoyé automatiquement.
 
-Nous confirmons votre demande de séjour pendant le CBJ 2026.
+Nous confirmons votre demande de séjour pendant le CBJ 2027.
 
 S'il y a des erreurs dans les détails énumérés ci-dessous, veuillez nous contacter à <floreal@bycco.be> en indiquant votre numéro de GSM.
 

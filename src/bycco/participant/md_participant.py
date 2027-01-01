@@ -58,7 +58,6 @@ class ParticipantDB(BaseModel):
     natstatus: NatStatus | None = NatStatus.unknown
     orgid: str | None = None
     payment_id: str | None = None
-    ratingbel: int
     ratingfide: int
     remarks: str
     _id: str
@@ -93,7 +92,6 @@ class ParticipantDetail(BaseModel):
     natstatus: NatStatus | None = NatStatus.unknown
     orgid: str | None = None
     payment_id: str | None = None
-    ratingbel: int | None = None
     ratingfide: int | None = None
     remarks: str | None = None
     creationtime: datetime = Field(alias="_creationtime")
@@ -124,7 +122,6 @@ class ParticipantUpdate(BaseModel):
     natstatus: NatStatus | None = None
     orgid: str | None = None
     payment_id: str | None = None
-    ratingbel: int | None = None
     ratingfide: int | None = None
     remarks: str | None = None
 
@@ -155,7 +152,6 @@ class Participant(BaseModel):
     payment_id: str | None = None
     orgid: str | None = None
     present: datetime | None = None
-    ratingbel: int | None = None
     ratingfide: int | None = None
     remarks: str | None = None
 
@@ -182,7 +178,6 @@ class ParticipantItem(BaseModel):
     natstatus: NatStatus | None = NatStatus.unknown
     payment_id: str | None = None
     orgid: str | None = None
-    ratingbel: int | None = 0
     ratingfide: int | None = 0
 
 

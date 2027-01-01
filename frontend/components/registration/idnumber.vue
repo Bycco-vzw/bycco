@@ -29,7 +29,6 @@ const last_name = ref("")
 const nationalitybel = ref("")
 const nationalityfide = ref("")
 const natstatus = ref("Unknown")
-const ratingbel = ref(0)
 const ratingfide = ref(0)
 
 // datamodel the rest
@@ -66,7 +65,6 @@ async function lookup_bel() {
   last_name.value = member.last_name
   nationalitybel.value = member.nationalitybel
   nationalityfide.value = member.nationalityfide
-  ratingbel.value = member.ratingbel
   ratingfide.value = member.ratingfide
   if (!isBelPlayerFound.value) {
     errorcode.value = "notfound"
@@ -99,7 +97,6 @@ function setup(e, common) {
   idfide.value = e.idfide
   first_name.value = e.first_name + ""
   last_name.value = e.last_name + ""
-  ratingbel.value = e.ratingbel + 0
   ratingfide.value = e.ratingfide + 0
   categories = common.categories
 }
@@ -115,7 +112,7 @@ function updateRegistration() {
     last_name: last_name.value,
     nationalitybel: nationalitybel.value.toUpperCase(),
     nationalityfide: nationalityfide.value.toUpperCase(),
-    ratingbel: ratingbel.value,
+
     ratingfide: ratingfide.value,
   })
 }

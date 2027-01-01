@@ -118,7 +118,7 @@ onMounted(async () => {
   <v-container>
     <SnackbarMessage ref="refsnackbar" />
     <ProgressLoading ref="refloading" />
-    <h1>Downloads BJK 2026</h1>
+    <h1>Downloads BJK 2027</h1>
     <h3>Registrations</h3>
     <v-btn @click="download_registrations">Download registrations</v-btn>
     <h3>Participants</h3>

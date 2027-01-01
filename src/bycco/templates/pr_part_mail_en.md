@@ -1,4 +1,4 @@
-### Payment request registration BYCC 2026
+### Payment request registration BYCC 2027
 
 ### Registration
 

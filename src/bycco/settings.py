@@ -1,5 +1,5 @@
-# Copyright 2022-2026 Chessdevil Consulting
-# Copyright 2015-2026 Ruben Decrop
+# Copyright 2022-2027 Chessdevil Consulting
+# Copyright 2015-2027 Ruben Decrop
 
 import logging
 import logging.config

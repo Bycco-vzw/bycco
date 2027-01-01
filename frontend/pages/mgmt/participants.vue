@@ -34,7 +34,6 @@ const headers = [
   { title: "ID Bel", value: "idbel" },
   { title: "ID Fide", value: "idfide" },
   { title: "ID Club", value: "idclub", sortable: true },
-  { title: "Elo BEL", value: "ratingbel", sortable: true },
   { title: "Elo FIDE", value: "ratingfide", sortable: true },
   { title: "Actions", value: "action" },
 ]
@@ -222,7 +221,7 @@ onMounted(async () => {
   <v-container>
     <SnackbarMessage ref="refsnackbar" />
     <ProgressLoading ref="refloading" />
-    <h1>Management Particpants BJK2025</h1>
+    <h1>Management Particpants BJK2027</h1>
     <div v-if="showAddParticipant" class="mb-3">
       <h4>Adding a participant</h4>
       <v-text-field label="ID BEL" v-model="idbel" />

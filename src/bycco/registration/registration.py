@@ -55,7 +55,7 @@ async def get_registrations(options: dict = {}) -> List[RegistrationItem]:
     filter = options.copy()
     filter["_model"] = filter.pop("_model", RegistrationItem)
     filter["_fieldlist"] = list(filter["_model"].model_fields.keys())
-    filter["event"] = "bjk2026"
+    filter["event"] = "bjk2027"
     return [
         cast(RegistrationItem, x) for x in await DbRegistration.find_multiple(filter)
     ]
@@ -69,7 +69,7 @@ async def get_registration(id: str, options: dict = {}) -> RegistrationNoBadge:
     filter["_model"] = filter.pop("_model", RegistrationNoBadge)
     filter["_fieldlist"] = list(filter["_model"].model_fields.keys())
     filter["id"] = id
-    filter["event"] = "bjk2026"
+    filter["event"] = "bjk2027"
     reg = cast(RegistrationNoBadge, await DbRegistration.find_single(filter))
     return reg
 
@@ -229,7 +229,6 @@ async def lookup_idbel(idbel: str) -> IdReply:
     #     nationalitybel=belreply.nationalitybel if belreply else "",
     #     nationalityfide=plyr["nationalityfide"],
     #     natstatus=NatStatus.unknown,
-    #     ratingbel=belreply.ratingbel if belreply else 0,
     #     ratingfide=plyr["fiderating"],
     #     subconfirmed=False,
     #     subid=None,

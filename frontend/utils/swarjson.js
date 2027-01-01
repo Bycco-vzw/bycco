@@ -35,11 +35,6 @@ const _st_headers = [
     value: "gender",
   },
   {
-    title: "Bel. Elo",
-    sortable: false,
-    value: "ratingbel",
-  },
-  {
     title: "FIDE Elo",
     sortable: false,
     value: "ratingfide",
@@ -153,7 +148,6 @@ function processSwarJson(swarjson, t) {
       tb4: p.TieBreak[3].Points,
       tb5: p.TieBreak[4].Points,
       birthyear: p.BirthDate,
-      ratingbel: p.NationalElo,
       ratingfide: p.FideElo,
       idclub: p.ClubNumber,
       clubname: p.ClubName,
